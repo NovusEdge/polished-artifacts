@@ -12,6 +12,7 @@ A Claude Code plugin that gives Claude-built artifacts one design language, writ
 | `polished-artifacts:material` | Material 3 look: tonal surfaces, rounded containers, Roboto Flex |
 | `polished-artifacts:clay` | Warm ivory, serif body and sans headings, clay accent; palette from anthropic.com |
 | `polished-artifacts:studio` | Black and white, centred headline, colour only in figures; palette from OpenAI's blog |
+| `polished-artifacts:lab` | White paper, serif body and Geist headings, Okabe–Ito-based figure colours and sidenotes, plus a research-report writing voice; modelled on Engram's blog |
 | `polished-artifacts:manim` | Manim Community animations rendered locally and embedded as video |
 | `polished-artifacts:likec4` | Architecture diagrams from a LikeC4 model in the look's colours, published as an explorable page, an embedded view or an image |
 
@@ -35,13 +36,15 @@ codex plugin add polished-artifacts@nimble-fox
 
 Codex reads the root `plugin.json`; Claude Code reads `.claude-plugin/plugin.json`. Both load the same `skills/` directory, so nothing is copied. Keep the two manifests' `name` and `version` equal (`tests/manifest.test.mjs` checks).
 
-All ten skills carry over. Core hands rendered clips to motion-lab, a separate Claude Code plugin; without it, core offers Manim or motion on the page instead. The plugin has no agents, hooks, commands or MCP servers, so there is nothing else to port. The skills are written for Claude artifacts; in Codex they apply to any standalone HTML page you ask for.
+All eleven skills carry over. Core hands rendered clips to motion-lab, a separate Claude Code plugin; without it, core offers Manim or motion on the page instead. The plugin has no agents, hooks, commands or MCP servers, so there is nothing else to port. The skills are written for Claude artifacts; in Codex they apply to any standalone HTML page you ask for.
 
 ## Use
 
 Ask for an artifact. Claude asks which look to use once per conversation, recommending one for the content, and follows the language from there.
 
-Clay and Studio take their palettes and layouts from the Anthropic and OpenAI sites, with open substitute fonts and no logos or names, so pages built with them do not pass as coming from either company.
+Clay and Studio take their palettes and layouts from the Anthropic and OpenAI sites, with open substitute fonts and no logos or names, so pages built with them do not pass as coming from either company. Lab follows Engram's research blog the same way, without its logo or name; its fonts are already open, so it uses the same ones.
+
+Lab is the only look that also sets the writing voice: it tells Claude how to structure and phrase the page's prose, as a research team writing up an experiment.
 
 ## What it fixes
 

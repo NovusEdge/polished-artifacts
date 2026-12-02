@@ -30,6 +30,10 @@ LOOKS = {
                         "cat": ["#2c67c5", "#d25e28", "#3a843f", "#7849d1", "#ab4f7a"], "font": "Hanken Grotesk"},
     ("studio", True): {"bg": "#000000", "text": "#ffffff", "text2": "#afafaf",
                        "cat": ["#63a8f8", "#f1a275", "#6bc67f", "#b897f4", "#f68ebc"], "font": "Hanken Grotesk"},
+    ("lab", False): {"bg": "#ffffff", "text": "#252521", "text2": "#686862",
+                     "cat": ["#0072b2", "#e66101", "#009e73", "#c474a0", "#8d8d88"], "font": "Geist"},
+    ("lab", True): {"bg": "#161614", "text": "#ecebe6", "text2": "#a8a79f",
+                    "cat": ["#56b4e9", "#f08a2c", "#3fc59a", "#e3a3c7", "#9b9b95"], "font": "Geist"},
 }
 
 

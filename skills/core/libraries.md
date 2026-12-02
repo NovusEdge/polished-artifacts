@@ -15,6 +15,7 @@ All scripts load from `https://cdn.jsdelivr.net/npm/<pkg>@<version>/+esm`. Versi
 | animejs | 4.5.0 | MIT | ~40 KB |
 | p5 | 2.3.4 | LGPL-2.1 | ~690 KB |
 | three / @react-three/fiber | 0.186.1 / 9.8.1 | MIT | ~680 KB / ~150 KB |
+| katex (Lab look, MathML output only) | 0.19.1 | MIT | ~270 KB |
 
 ## Page-weight budget
 
