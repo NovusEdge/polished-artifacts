@@ -5,7 +5,7 @@ description: Lab look and voice for polished-artifacts, modelled on Engram's res
 
 # Lab look
 
-Paste `tokens.css` (this folder) at the top of the page's `<style>`. Use only its `--pa-*` tokens. Type, spacing and the neutrals come from engram.com's blog stylesheets (sampled 2026-12-02). The five categories are the Okabe–Ito colours its figures use, with the pink and grey darkened just enough to reach 3:1 on `--pa-surface`. The site has no dark theme, so the dark values are derived: warm near-black paper and the lighter Okabe–Ito hues.
+Paste `tokens.css` (this folder) at the top of the page's `<style>`. Use only its `--pa-*` tokens. Type, spacing and the neutrals come from engram.com's blog stylesheets (sampled 2026-12-02). The five categories are the colours its figures use: Okabe–Ito blue, bluish green and reddish purple, the site's own orange `#e66101`, and a warm grey. The pink and grey are darkened just enough to reach 3:1 on `--pa-surface`. The site has no dark theme, so the dark values are derived: warm near-black paper and lighter versions of the same hues.
 
 This look also sets how the page is written. Follow Voice below for every sentence on the page.
 
@@ -18,9 +18,9 @@ No Engram name, flower logo or wordmark, and no opener that names the company. B
 - Bold body text is weight 600, used for run-in paragraph heads ("**Low-rank limit.**") and little else.
 
 ## Layout
-- Core's page grid (`layout.css`) with `--pa-col` 710px (the site's article measure), `--pa-col-wide` 840px (its lead-figure width) and `--pa-rail` 280px for sidenotes.
+- Core's page grid (`layout.css`): the column is `--pa-col` 710px (the site's article measure) under 1200px and `--pa-col-wide` 840px (its lead-figure width) from 1200px, with a 360px `--pa-rail` for sidenotes from 1440px.
 - Opening order, left-aligned: date line (13px Geist, `--pa-text-2`, 0.04em tracking), h1, subtitle (18px serif, `--pa-text-2`), byline (13px Geist, names in `--pa-text`), the lead figure, then the TLDR and the contents list. `--pa-space-7` above the date line.
-- Gaps: 48px above each h2 and 16px below, 32px above each h3 and 8px below, 24px between paragraphs, 32px above a figure and 48px below, `--pa-space-7` above the appendix. Margins do not collapse between blocks in core's grid, so give paragraphs and lists `margin: 0 0 24px` and set the rest as the difference: `h2 { margin: 24px 0 16px; } h3 { margin: 8px 0 8px; } figure { margin: 8px 0 48px; }`.
+- Gaps: 48px above each h2 and 16px below, 32px above each h3 and 8px below, 24px between paragraphs, 32px above a figure and 48px below, `--pa-space-7` above the appendix. Margins do not collapse between blocks in core's grid, so give paragraphs, lists, inline sidenotes and `<pre>` `margin: 0 0 24px` and set the rest as the difference: `h2 { margin: 24px 0 16px; } h3 { margin: 8px 0 8px; } figure { margin: 8px 0 48px; }`.
 - Motion tokens come from the site's stylesheets: `cubic-bezier(0.4, 0, 0.2, 1)` for state changes, `cubic-bezier(0.22, 1, 0.36, 1)` to enter, CSS ease-in-out to exit, and 140, 180, 420 and 850ms durations. Motion is quiet: hover and focus transitions, and figures that update in place as the reader moves a control. No scroll reveals.
 
 ## Surfaces
@@ -31,7 +31,7 @@ No Engram name, flower logo or wordmark, and no opener that names the company. B
 ## Components
 - TLDR: a 13px Geist "TLDR" label, then a `<ul>` of three bullets in the serif. No box.
 - Contents: an `<ol>` of section links in 13px Geist `--pa-text-2`, each item marked by a 4px dot in `--pa-border`, h3 entries indented 13px. A 1px `--pa-border` rule goes below it, with 24px of space on each side of the rule. It stays inline at the top, because core's rail holds the sidenotes.
-- Sidenotes: each a `.pa-aside` after its paragraph, in 14/21 Geist `--pa-text-2`, laid out as `grid-template-columns: 16px 1fr` with the number in `--pa-interactive` and tabular numerals. Under 1440px they sit inline with a 1px `--pa-border` left rule and 12px padding. In the rail they have no rule. The marker in the text is a Geist `<sup>` link in `--pa-link`.
+- Sidenotes: each a `.pa-aside` after its paragraph, one to three sentences and shorter than that paragraph, so the rail leaves no gap (core's `asideGaps`), in 14/21 Geist `--pa-text-2`, laid out as `grid-template-columns: 16px 1fr` with the number in `--pa-interactive` and tabular numerals. Under 1440px they sit inline with a 1px `--pa-border` left rule and 12px padding. In the rail they have no rule. The marker in the text is a Geist `<sup>` link in `--pa-link`.
 - Links: `--pa-link` with a 1px underline offset 3px.
 - Figure: a label above it ("Figure 3: Theory predicts capacity") in 16/22 Geist weight 600 `--pa-text`, and a `<figcaption>` below it that states the takeaway with its number. Number figures in order and refer to them by number in the text. Wide figures take `.pa-span`.
 - Controls: range inputs with `accent-color: var(--pa-interactive)` and a 13px Geist label that shows the value in tabular numerals ("Step 3,981"). Option toggles are `<button>`s in 12px Geist, 1px `--pa-border`, the pressed one on `--pa-surface`.
@@ -45,6 +45,7 @@ No Engram name, flower logo or wordmark, and no opener that names the company. B
 
 ## Charts
 - Recharts or D3. `--pa-cat-1` (blue) is the series the page is about, such as the prediction. `--pa-cat-5` (grey) is the baseline or "the rest". A predicted curve is a dashed 2px line over the measured points, in the same colour.
+- The accent green marks links and controls. A figure with a slider or toggle beside it uses cat-1, cat-2, cat-4 and cat-5 before cat-3, so the green series is not read as the control.
 - A continuous scale (rank, depth, step) uses viridis from `d3-scale-chromatic`, keyed by a labelled gradient bar.
 - Axis ticks 13px Geist `--pa-text-2`, axis titles 14px. A legend sits centred above the chart in 12px Geist with 14px swatches, in series order.
 
@@ -54,7 +55,7 @@ Paste core's `mermaid.css` after this look's tokens. Add `pre.mermaid svg { font
 ## Voice
 The prose reads like a research team writing up an experiment for technical readers: a question, a theory, a test of the theory, and what it is good for.
 
-- Answer first, as core requires, but in the subtitle: the h1 names the result or question as a phrase ("Predicting adapter size for any dataset"), and the subtitle states the answer as one sentence. Each TLDR bullet is one finding, with its number where there is one.
+- Answer first, as core requires, but in the subtitle: the h1 names the result or question as a phrase of at least four words, which core's lint requires ("Predicting adapter size for any dataset"), and the subtitle states the answer as one sentence. Each TLDR bullet is one finding, with its number where there is one.
 - The first paragraph gives one plain sentence of context (what the team does and why the question came up), then prior work, then the question itself as a sentence ending in a question mark.
 - Section headings are short topics or questions ("How much can an adapter store?"). Pair h3s as "X, in theory" and "X, in practice" when a section states a claim and then tests it. The section's first sentence gives its takeaway, and the figure caption repeats it with the number.
 - "We" means the page's authors. Use it only for work the user's own team did. A page about other people's results names them or says "the authors", and never claims a run nobody made.

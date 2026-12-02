@@ -9,7 +9,7 @@
   --pa-fs-h3: 20px; --pa-lh-h3: 27px; --pa-fs-h2: 24px; --pa-lh-h2: 32px; --pa-fs-h1: 36px; --pa-lh-h1: 43px;
   --pa-radius: 4px; --pa-shadow: none;
   --pa-space-1: 4px; --pa-space-2: 8px; --pa-space-3: 16px; --pa-space-4: 24px; --pa-space-5: 32px; --pa-space-6: 48px; --pa-space-7: 72px; --pa-space-8: 144px;
-  --pa-col: 710px; --pa-col-wide: 840px; --pa-rail: 280px;
+  --pa-col: 710px; --pa-col-wide: 840px; --pa-rail: 360px;
   --pa-ease: cubic-bezier(0.4, 0, 0.2, 1); --pa-ease-enter: cubic-bezier(0.22, 1, 0.36, 1); --pa-ease-exit: cubic-bezier(0.42, 0, 0.58, 1);
   --pa-dur-fast: 140ms; --pa-dur-mid: 180ms; --pa-dur-slow: 420ms; --pa-dur-long: 850ms;
 }

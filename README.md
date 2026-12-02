@@ -12,7 +12,7 @@ A Claude Code plugin that gives Claude-built artifacts one design language, writ
 | `polished-artifacts:material` | Material 3 look: tonal surfaces, rounded containers, Roboto Flex |
 | `polished-artifacts:clay` | Warm ivory, serif body and sans headings, clay accent; palette from anthropic.com |
 | `polished-artifacts:studio` | Black and white, centred headline, colour only in figures; palette from OpenAI's blog |
-| `polished-artifacts:lab` | White paper, serif body and Geist headings, Okabe–Ito figures and sidenotes, plus a research-report writing voice; modelled on Engram's blog |
+| `polished-artifacts:lab` | White paper, serif body and Geist headings, Okabe–Ito-based figure colours and sidenotes, plus a research-report writing voice; modelled on Engram's blog |
 | `polished-artifacts:manim` | Manim Community animations rendered locally and embedded as video |
 | `polished-artifacts:likec4` | Architecture diagrams from a LikeC4 model in the look's colours, published as an explorable page, an embedded view or an image |
 
