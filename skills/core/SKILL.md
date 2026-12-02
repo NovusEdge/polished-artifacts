@@ -1,6 +1,6 @@
 ---
 name: core
-description: Design language for Claude artifacts and standalone HTML pages (reports, market research, explainers, dashboards, explorables, 3D). Use before building or editing any artifact or HTML page. Loads with one look: carbon, apple, primer, editorial, material, clay or studio.
+description: Design language for Claude artifacts and standalone HTML pages (reports, market research, explainers, dashboards, explorables, 3D). Use before building or editing any artifact or HTML page. Loads with one look: carbon, apple, primer, editorial, material, clay, studio or lab.
 ---
 
 # polished-artifacts: core
@@ -22,6 +22,7 @@ Pages are for a person reading them, not an agent parsing them. Every rule serve
 | `material` | Product explainers and friendly dashboards |
 | `clay` | Essays and announcements in a warm tone |
 | `studio` | Launch posts and image-led explainers |
+| `lab` | ML research write-ups with math, sidenotes and interactive figures. It also sets the page's writing voice. |
 
 ## Reading
 

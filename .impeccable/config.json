@@ -8,6 +8,12 @@
         "value": "instrument sans",
         "createdAt": "2026-10-12T12:17:24.414Z",
         "reason": "Claude: clay imitates anthropic.com's heading sans; a side-by-side render showed Instrument Sans closer to it than Schibsted Grotesk"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-02T14:49:59.979Z",
+        "reason": "Lab look reproduces engram.com's type pairing; its CSS loads Geist for headings and chrome. The user approved the design that named Geist."
       }
     ]
   }
