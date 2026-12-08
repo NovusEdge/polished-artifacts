@@ -12,7 +12,7 @@ A Claude Code plugin that gives Claude-built artifacts one design language, writ
 | `polished-artifacts:material` | Material 3 look: tonal surfaces, rounded containers, Roboto Flex |
 | `polished-artifacts:clay` | Warm ivory, serif body and sans headings, clay accent; palette from anthropic.com |
 | `polished-artifacts:studio` | Black and white, centred headline, colour only in figures; palette from OpenAI's blog |
-| `polished-artifacts:lab` | White paper, serif body and Geist headings, Okabe–Ito-based figure colours and sidenotes, plus a research-report writing voice; modelled on Engram's blog |
+| `polished-artifacts:lab` | Engram's blog post template reproduced value for value: light-only white paper, 620px serif column, contents sidebar, margin sidenotes, 840px figures with readout panels, plus a research-report writing voice |
 | `polished-artifacts:manim` | Manim Community animations rendered locally and embedded as video |
 | `polished-artifacts:likec4` | Architecture diagrams from a LikeC4 model in the look's colours, published as an explorable page, an embedded view or an image |
 
@@ -42,9 +42,9 @@ All eleven skills carry over. Core hands rendered clips to motion-lab, a separat
 
 Ask for an artifact. Claude asks which look to use once per conversation, recommending one for the content, and follows the language from there.
 
-Clay and Studio take their palettes and layouts from the Anthropic and OpenAI sites, with open substitute fonts and no logos or names, so pages built with them do not pass as coming from either company. Lab follows Engram's research blog the same way, without its logo or name; its fonts are already open, so it uses the same ones.
+Clay and Studio take their palettes and layouts from the Anthropic and OpenAI sites, with open substitute fonts and no logos or names, so pages built with them do not pass as coming from either company. Lab copies Engram's research blog more closely: its widths, margins, colours and type sizes match the site's stylesheets, but it carries no logo or name. Its fonts are already open, so it uses the same ones.
 
-Lab is the only look that also sets the writing voice: it tells Claude how to structure and phrase the page's prose, as a research team writing up an experiment.
+Lab is also the only look that brings its own page layout (`post.css`) in place of core's grid, stays light in every theme as the site does, and sets the writing voice: it tells Claude how to structure and phrase the page's prose, as a research team writing up an experiment.
 
 ## What it fixes
 

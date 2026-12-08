@@ -73,6 +73,12 @@ test("accent on buttons, links and data-encodes elements is not decorative", () 
   assert.equal(r.decorativeColor, 0);
 });
 
+test("a contents list in nav and KaTeX spacer spans are not faults, but a long content list is", () => {
+  const r = runPage("tests/fixtures/nav-and-math.html", { width: 1280, inject });
+  assert.equal(r.smallText, 0);
+  assert.equal(r.longLists, 1);
+});
+
 test("Carbon Charts legend swatches are not decorative", () => {
   const r = runPage("tests/fixtures/carbon-legend.html", { width: 1280, inject });
   assert.equal(r.decorativeColor, 0);

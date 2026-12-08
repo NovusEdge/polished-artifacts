@@ -36,7 +36,8 @@ async function polishedLint() {
     if (paHasText(el)) {
       const fs = parseFloat(cs.fontSize);
       sizes.add(fs);
-      if (fs < 12) report.smallText++;
+      // KaTeX lays out math with zero-width spacer spans set at 1px; they carry no readable text.
+      if (fs < 12 && !el.closest(".katex")) report.smallText++;
       if (!el.closest("code,pre,kbd,samp") && (/mono/i.test(cs.fontFamily) || cs.textTransform === "uppercase")) report.monoOrUpper++;
       const rad = parseFloat(cs.borderTopLeftRadius);
       const h = el.getBoundingClientRect().height;
@@ -55,7 +56,7 @@ async function polishedLint() {
   report.firstViewport.figure = [...document.querySelectorAll("figure,svg,canvas,img,video,[role=img]")]
     .some(f => { const r = f.getBoundingClientRect(); return r.top < vh && r.width * r.height > 12000 && !f.closest("button,a"); });
   report.longLists = [...document.querySelectorAll("ul,ol")].filter(l =>
-    !l.closest("details:not([open])") && l.querySelectorAll(":scope > li").length > 7).length;
+    !l.closest("details:not([open]), nav") && l.querySelectorAll(":scope > li").length > 7).length;
   report.horizontalScroll = document.documentElement.scrollWidth > document.documentElement.clientWidth;
   const blocks = [...document.querySelectorAll("h1,h2,h3,p,figure,table,ul,ol,pre,aside")].filter(paVisible).map(e => e.getBoundingClientRect());
   const vw = document.documentElement.clientWidth;

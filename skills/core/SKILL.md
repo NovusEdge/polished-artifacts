@@ -22,7 +22,7 @@ Pages are for a person reading them, not an agent parsing them. Every rule serve
 | `material` | Product explainers and friendly dashboards |
 | `clay` | Essays and announcements in a warm tone |
 | `studio` | Launch posts and image-led explainers |
-| `lab` | ML research write-ups with math, sidenotes and interactive figures. It also sets the page's writing voice. |
+| `lab` | ML research write-ups with math, sidenotes and interactive figures. It also sets the page's writing voice, and replaces this skill's page grid, motion button, footnotes and dark theme with its own (see lab). |
 
 ## Reading
 
