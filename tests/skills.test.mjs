@@ -110,6 +110,16 @@ test("look skills take their column widths from the width tokens", () => {
   }
 });
 
+test("lab ships its post template at the reference widths and pages stop before the dark tokens", () => {
+  const md = readFileSync("skills/lab/SKILL.md", "utf8");
+  const tokens = readFileSync("skills/lab/tokens.css", "utf8");
+  assert.match(md, /post\.css/);
+  assert.match(readFileSync("skills/lab/post.css", "utf8"), /\.sidenote \{ float: right/);
+  assert.match(tokens, /--pa-col: 620px; --pa-col-wide: 840px; --pa-rail: 240px;/);
+  const stop = tokens.indexOf("Pages stop pasting here");
+  assert.ok(stop > 0 && stop < tokens.indexOf("prefers-color-scheme: dark"), "paste marker must precede the dark blocks");
+});
+
 test("apple's local Satoshi rule uses the installed family name", () => {
   assert.match(readFileSync("skills/apple/SKILL.md", "utf8"), /local\("Satoshi Variable"\)/);
 });
